@@ -1,0 +1,1943 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="KAFÉA — 探索咖啡的历史、品种、产地、冲泡方法与品鉴艺术。从埃塞俄比亚的传说到第三波咖啡浪潮的完整旅程。">
+<meta name="theme-color" content="#1A0F0A">
+<title>KAFÉA — 咖啡的艺术与科学</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+
+  :root {
+    --cream: #F5F0E8;
+    --cream-light: #FAF7F2;
+    --espresso: #1A0F0A;
+    --espresso-mid: #3D2B22;
+    --terracotta: #C45D3E;
+    --terracotta-light: #D4785E;
+    --amber: #D4A574;
+    --amber-light: #E8C9A0;
+    --sage-dark: #5C6B45;
+    --text-body: #3A2A20;
+    --text-muted: #7A6A5A;
+    --border: #DDD5C8;
+
+    /* RGB channels for alpha compositing */
+    --cream-rgb: 245, 240, 232;
+    --amber-rgb: 212, 165, 116;
+    --terracotta-rgb: 196, 93, 62;
+
+    /* Typography */
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'Outfit', system-ui, sans-serif;
+    --label-size: 0.75rem;
+    --text-sm: 0.9rem;
+    --text-base: 0.95rem;
+    --text-lg: 1.05rem;
+    --text-ui: 0.8rem;
+
+    /* Spacing */
+    --page-gutter: clamp(2rem, 6vw, 6rem);
+    --section-pad: clamp(4rem, 10vw, 10rem);
+
+    /* Motion */
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --duration-fast: 0.3s;
+    --duration-normal: 0.4s;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background: var(--cream);
+  }
+
+  body {
+    font-family: var(--sans);
+    color: var(--text-body);
+    background: var(--cream);
+    line-height: 1.7;
+    font-weight: 400;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: var(--terracotta);
+    color: var(--cream-light);
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    padding: 1.25rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background var(--duration-normal) ease, box-shadow var(--duration-normal) ease;
+  }
+
+  nav.scrolled {
+    background: rgba(var(--cream-rgb), 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 1px 0 var(--border);
+  }
+
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    color: var(--espresso);
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: var(--text-ui);
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--text-muted);
+    transition: color var(--duration-fast) ease;
+    position: relative;
+  }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: var(--terracotta);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--duration-fast) ease;
+  }
+
+  .nav-links a:hover { color: var(--espresso); }
+  .nav-links a:hover::after { transform: scaleX(1); }
+  .nav-links a:active { color: var(--terracotta); }
+
+  /* ─── SKIP LINK ─── */
+  .skip-link {
+    position: absolute;
+    top: -100%;
+    left: 1rem;
+    z-index: 200;
+    padding: 0.75rem 1.5rem;
+    background: var(--espresso);
+    color: var(--cream-light);
+    font-size: 0.85rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: top 0.2s ease;
+  }
+
+  .skip-link:focus {
+    top: 0.5rem;
+  }
+
+  /* ─── HAMBURGER ─── */
+  .nav-hamburger {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.5rem;
+    width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .nav-hamburger svg {
+    width: 24px;
+    height: 24px;
+    color: var(--espresso);
+    transition: opacity var(--duration-fast) ease;
+  }
+
+  .nav-hamburger:active svg { opacity: 0.6; }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(3rem, 8vw, 8rem);
+    padding-top: 8rem;
+  }
+
+  .hero-eyebrow {
+    font-size: var(--label-size);
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 2rem;
+  }
+
+  .hero-title {
+    font-family: var(--serif);
+    font-size: clamp(3.5rem, 7vw, 7rem);
+    font-weight: 300;
+    line-height: 1.05;
+    color: var(--espresso);
+    margin-bottom: 2rem;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--terracotta);
+  }
+
+  .hero-desc {
+    max-width: 420px;
+    font-size: var(--text-lg);
+    color: var(--text-muted);
+    line-height: 1.8;
+    margin-bottom: 3rem;
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: var(--text-ui);
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--espresso);
+    text-decoration: none;
+    transition: gap var(--duration-fast) ease;
+  }
+
+  .hero-cta:hover { gap: 1.25rem; }
+  .hero-cta:active { color: var(--terracotta); }
+
+  .hero-cta svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .hero-right {
+    position: relative;
+    background: var(--espresso);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .hero-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .hero-visual {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .hero-typo {
+    font-family: var(--serif);
+    font-size: clamp(14rem, 20vw, 26rem);
+    font-weight: 300;
+    color: rgba(var(--amber-rgb), 0.06);
+    letter-spacing: 0.05em;
+    line-height: 0.85;
+    white-space: nowrap;
+  }
+
+  .hero-bottom-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    border-top: 1px solid rgba(var(--cream-rgb), 0.08);
+  }
+
+  .hero-stat {
+    flex: 1;
+    padding: 1.5rem 2rem;
+  }
+
+  .hero-stat + .hero-stat {
+    border-left: 1px solid rgba(var(--cream-rgb), 0.08);
+  }
+
+  .hero-stat-num {
+    font-family: var(--serif);
+    font-size: 2rem;
+    font-weight: 300;
+    line-height: 1;
+    color: var(--amber-light);
+  }
+
+  .hero-stat-label {
+    font-size: var(--label-size);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    opacity: 0.8;
+    margin-top: 0.25rem;
+    color: var(--amber-light);
+  }
+
+  /* ─── SECTION COMMON ─── */
+  .section-label {
+    font-size: var(--label-size);
+    font-weight: 500;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 1.5rem;
+  }
+
+  .section-heading {
+    font-family: var(--serif);
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 300;
+    line-height: 1.15;
+    color: var(--espresso);
+    margin-bottom: 1.5rem;
+  }
+
+  .section-heading em {
+    font-style: italic;
+    font-weight: 400;
+  }
+
+  .divider {
+    width: 60px;
+    height: 1px;
+    background: var(--terracotta);
+    margin: 1.5rem 0;
+  }
+
+  /* ─── HISTORY ─── */
+  .history {
+    padding: var(--section-pad) var(--page-gutter);
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: clamp(3rem, 6vw, 8rem);
+    align-items: start;
+  }
+
+  .history-sticky {
+    position: sticky;
+    top: 6rem;
+  }
+
+  .history-text {
+    font-size: var(--text-lg);
+    color: var(--text-muted);
+    line-height: 1.8;
+    max-width: 520px;
+  }
+
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    list-style: none;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: var(--border);
+  }
+
+  .timeline-item {
+    padding: 2.5rem 0 2.5rem 3rem;
+    position: relative;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -4px;
+    top: 3rem;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--cream);
+    border: 2px solid var(--terracotta);
+    transition: background var(--duration-fast) ease;
+  }
+
+  .timeline-item:hover::before {
+    background: var(--terracotta);
+  }
+
+  .timeline-year {
+    font-family: var(--serif);
+    font-size: 2rem;
+    font-weight: 300;
+    color: var(--amber);
+    margin-bottom: 0.5rem;
+  }
+
+  .timeline-title {
+    font-weight: 500;
+    font-size: 1.1rem;
+    color: var(--espresso);
+    margin-bottom: 0.5rem;
+  }
+
+  .timeline-desc {
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+
+  /* ─── VARIETIES ─── */
+  .varieties {
+    padding: var(--section-pad) 0;
+    background: var(--espresso);
+    color: var(--cream);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .varieties .section-label { color: var(--amber); }
+  .varieties .section-heading { color: var(--cream-light); }
+
+  .varieties-header {
+    padding: 0 var(--page-gutter);
+    margin-bottom: 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+  }
+
+  .varieties-header p {
+    max-width: 380px;
+    color: rgba(var(--cream-rgb), 0.7);
+    font-size: var(--text-base);
+    line-height: 1.7;
+  }
+
+  .varieties-scroll {
+    display: flex;
+    gap: 1.5rem;
+    padding: 0 var(--page-gutter);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    cursor: grab;
+  }
+
+  .varieties-scroll::-webkit-scrollbar { display: none; }
+
+  .varieties-scroll-wrap {
+    position: relative;
+  }
+
+  .varieties-scroll-wrap::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: clamp(3rem, 6vw, 6rem);
+    background: linear-gradient(to right, transparent, var(--espresso));
+    pointer-events: none;
+    z-index: 1;
+    transition: opacity var(--duration-fast) ease;
+  }
+
+  .varieties-scroll-wrap.scrolled-end::after {
+    opacity: 0;
+  }
+
+  .variety-card {
+    flex: 0 0 clamp(280px, 22vw, 340px);
+    scroll-snap-align: start;
+    background: rgba(var(--cream-rgb), 0.06);
+    border: 1px solid rgba(var(--cream-rgb), 0.08);
+    padding: 2.5rem 2rem;
+    transition: background var(--duration-normal) ease, border-color var(--duration-normal) ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .variety-card:hover {
+    background: rgba(var(--cream-rgb), 0.1);
+    border-color: rgba(var(--amber-rgb), 0.3);
+  }
+
+  .variety-icon {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 2rem;
+    opacity: 0.8;
+  }
+
+  .variety-name {
+    font-family: var(--serif);
+    font-size: 1.8rem;
+    font-weight: 400;
+    margin-bottom: 0.25rem;
+    color: var(--cream-light);
+  }
+
+  .variety-latin {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: var(--text-sm);
+    color: var(--amber);
+    margin-bottom: 1.25rem;
+  }
+
+  .variety-desc {
+    font-size: var(--text-sm);
+    color: rgba(var(--cream-rgb), 0.65);
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+  }
+
+  .variety-meta {
+    display: flex;
+    gap: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgba(var(--cream-rgb), 0.08);
+  }
+
+  .variety-meta-item {
+    font-size: var(--label-size);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(var(--cream-rgb), 0.55);
+  }
+
+  .variety-meta-val {
+    display: block;
+    font-size: var(--text-base);
+    font-weight: 500;
+    color: var(--cream-light);
+    margin-top: 0.25rem;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+
+  /* ─── ORIGINS ─── */
+  .origins {
+    padding: var(--section-pad) var(--page-gutter);
+  }
+
+  .origins-header {
+    max-width: 600px;
+    margin-bottom: 5rem;
+  }
+
+  .origins-header p {
+    color: var(--text-muted);
+    font-size: var(--text-lg);
+    line-height: 1.8;
+  }
+
+  .origins-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .origin-cell {
+    background: var(--cream);
+    padding: clamp(2rem, 3vw, 3rem);
+    transition: background var(--duration-normal) ease;
+    position: relative;
+  }
+
+  .origin-cell:hover {
+    background: var(--cream-light);
+  }
+
+  /* Featured origin: Ethiopia */
+  .origin-cell:first-child {
+    grid-column: 1 / -1;
+    background: var(--espresso);
+    padding: clamp(2.5rem, 4vw, 4rem);
+  }
+
+  .origin-cell:first-child::after {
+    content: '一切始于此';
+    display: block;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1.1rem;
+    color: rgba(var(--cream-rgb), 0.3);
+    margin-top: 1.5rem;
+  }
+
+  .origin-cell:first-child .origin-region { color: var(--amber); }
+
+  .origin-cell:first-child .origin-country {
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    color: var(--cream-light);
+  }
+
+  .origin-cell:first-child .origin-desc {
+    color: rgba(var(--cream-rgb), 0.65);
+    font-size: var(--text-base);
+    max-width: 720px;
+  }
+
+  .origin-cell:first-child .origin-tag {
+    border-color: rgba(var(--cream-rgb), 0.15);
+    color: rgba(var(--cream-rgb), 0.6);
+  }
+
+  .origin-cell:first-child .origin-tag:hover {
+    border-color: rgba(var(--cream-rgb), 0.4);
+    color: var(--cream-light);
+  }
+
+  .origin-cell:first-child:hover {
+    background: var(--espresso-mid);
+  }
+
+  /* Last origin fills remaining space */
+  .origin-cell:last-child {
+    grid-column: span 2;
+  }
+
+  .origin-region {
+    font-size: var(--label-size);
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 0.75rem;
+  }
+
+  .origin-country {
+    font-family: var(--serif);
+    font-size: clamp(1.4rem, 2vw, 1.8rem);
+    font-weight: 400;
+    color: var(--espresso);
+    margin-bottom: 0.75rem;
+  }
+
+  .origin-desc {
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin-bottom: 1.25rem;
+  }
+
+  .origin-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .origin-tag {
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    padding: 0.4rem 0.85rem;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    transition: border-color var(--duration-fast) ease, color var(--duration-fast) ease;
+  }
+
+  .origin-tag:hover {
+    border-color: var(--text-muted);
+    color: var(--espresso);
+  }
+
+  /* ─── BREWING ─── */
+  .brewing {
+    padding: var(--section-pad) var(--page-gutter);
+    background: var(--cream-light);
+    position: relative;
+  }
+
+  .brewing-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    margin-bottom: 5rem;
+    align-items: end;
+  }
+
+  .brewing-header p {
+    color: var(--text-muted);
+    font-size: var(--text-lg);
+    line-height: 1.8;
+    max-width: 460px;
+  }
+
+  .brew-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: clamp(1.5rem, 3vw, 2.5rem);
+  }
+
+  .brew-card {
+    padding: clamp(2rem, 3vw, 3rem);
+    border: 1px solid var(--border);
+    background: var(--cream);
+    transition: border-color var(--duration-normal) ease, transform var(--duration-normal) ease;
+    position: relative;
+  }
+
+  .brew-card:hover {
+    border-color: var(--terracotta);
+    transform: translateY(-4px);
+  }
+
+  .brew-card:active {
+    transform: translateY(-2px);
+  }
+
+  .brew-card:first-child {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-rows: auto auto auto 1fr;
+    column-gap: clamp(2rem, 4vw, 4rem);
+    background: var(--espresso);
+    border-color: var(--espresso);
+  }
+
+  .brew-card:first-child .brew-number {
+    grid-row: 1 / -1;
+    font-size: clamp(6rem, 10vw, 10rem);
+    color: rgba(var(--amber-rgb), 0.15);
+    margin-bottom: 0;
+    align-self: start;
+  }
+
+  .brew-card:first-child .brew-name { color: var(--cream-light); }
+  .brew-card:first-child .brew-name-en { color: rgba(var(--cream-rgb), 0.5); }
+  .brew-card:first-child .brew-desc { color: rgba(var(--cream-rgb), 0.65); }
+
+  .brew-card:first-child .brew-specs {
+    border-top-color: rgba(var(--cream-rgb), 0.1);
+  }
+
+  .brew-card:first-child .brew-spec { color: rgba(var(--cream-rgb), 0.5); }
+  .brew-card:first-child .brew-spec strong { color: var(--cream-light); }
+
+  .brew-card:first-child:hover {
+    border-color: var(--terracotta);
+    transform: translateY(-2px);
+  }
+
+  .brew-number {
+    font-family: var(--serif);
+    font-size: 3.5rem;
+    font-weight: 300;
+    color: var(--amber-light);
+    line-height: 1;
+    margin-bottom: 1.5rem;
+  }
+
+  .brew-name {
+    font-family: var(--serif);
+    font-size: 1.6rem;
+    font-weight: 500;
+    color: var(--espresso);
+    margin-bottom: 0.25rem;
+  }
+
+  .brew-name-en {
+    font-size: var(--text-ui);
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+    margin-bottom: 1rem;
+  }
+
+  .brew-desc {
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+  }
+
+  .brew-specs {
+    display: flex;
+    gap: 2rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .brew-spec {
+    font-size: var(--label-size);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .brew-spec strong {
+    display: block;
+    font-size: var(--text-base);
+    font-weight: 500;
+    color: var(--espresso);
+    margin-top: 0.2rem;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+
+  /* ─── TASTING ─── */
+  .tasting {
+    padding: var(--section-pad) var(--page-gutter);
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: clamp(4rem, 8vw, 10rem);
+    align-items: center;
+  }
+
+  .tasting-visual {
+    position: relative;
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .flavor-wheel {
+    width: 100%;
+    height: 100%;
+    position: relative;
+  }
+
+  .wheel-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .wheel-ring:nth-child(1) {
+    inset: 0;
+    background: conic-gradient(
+      from -30deg,
+      var(--terracotta) 0deg 60deg,
+      var(--sage-dark) 60deg 120deg,
+      var(--amber) 120deg 180deg,
+      var(--amber-light) 180deg 240deg,
+      var(--espresso-mid) 240deg 300deg,
+      var(--terracotta-light) 300deg 360deg
+    );
+    opacity: 0.2;
+    animation: wheelSpin 90s linear infinite;
+  }
+
+  @keyframes wheelSpin { to { transform: rotate(360deg); } }
+  .wheel-ring:nth-child(2) { inset: 15%; background: var(--cream); }
+  .wheel-ring:nth-child(3) { inset: 30%; }
+  .wheel-ring:nth-child(4) {
+    inset: 42%;
+    background: var(--espresso);
+    border-color: var(--espresso);
+  }
+
+  .wheel-center {
+    font-family: var(--serif);
+    font-size: clamp(0.9rem, 1.2vw, 1.1rem);
+    font-style: italic;
+    color: var(--cream);
+    text-align: center;
+    line-height: 1.4;
+  }
+
+  .wheel-label {
+    position: absolute;
+    font-size: var(--label-size);
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  .wheel-label:nth-of-type(1) { top: -8px; left: 50%; transform: translateX(-50%); color: var(--terracotta); }
+  .wheel-label:nth-of-type(2) { top: 18%; right: -5%; color: var(--sage-dark); }
+  .wheel-label:nth-of-type(3) { bottom: 18%; right: -2%; color: var(--amber); }
+  .wheel-label:nth-of-type(4) { bottom: -8px; left: 50%; transform: translateX(-50%); }
+  .wheel-label:nth-of-type(5) { bottom: 18%; left: -8%; color: var(--espresso-mid); }
+  .wheel-label:nth-of-type(6) { top: 18%; left: -2%; color: var(--terracotta-light); }
+
+  .tasting-content h3 {
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    font-weight: 500;
+    color: var(--espresso);
+    margin-bottom: 0.75rem;
+    margin-top: 2rem;
+  }
+
+  .tasting-content h3:first-of-type { margin-top: 0; }
+
+  .tasting-content p {
+    font-size: var(--text-base);
+    color: var(--text-muted);
+    line-height: 1.8;
+  }
+
+  .tasting-intro {
+    margin-bottom: 1rem;
+  }
+
+  .taste-steps {
+    margin-top: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    list-style: none;
+    padding: 0;
+  }
+
+  .taste-step {
+    display: flex;
+    gap: 1.25rem;
+    align-items: start;
+  }
+
+  .taste-step-num {
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--serif);
+    font-size: var(--text-base);
+    color: var(--terracotta);
+    border: 1px solid var(--terracotta);
+    border-radius: 50%;
+  }
+
+  .taste-step-text {
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+    line-height: 1.7;
+    padding-top: 0.25rem;
+  }
+
+  .taste-step-text strong {
+    color: var(--espresso);
+    font-weight: 500;
+  }
+
+  /* ─── QUOTE SECTION ─── */
+  .quote-section {
+    padding: clamp(5rem, 12vw, 12rem) clamp(2rem, 10vw, 10rem);
+    background: var(--espresso);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .quote-section::before {
+    content: '"';
+    position: absolute;
+    top: -2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: var(--serif);
+    font-size: 20rem;
+    color: rgba(var(--amber-rgb), 0.06);
+    line-height: 1;
+    pointer-events: none;
+    animation: drift 8s ease-in-out infinite;
+  }
+
+  @keyframes drift {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(-12px); }
+  }
+
+  .quote-section blockquote {
+    margin: 0;
+    padding: 0;
+  }
+
+  .quote-section blockquote footer {
+    margin-top: 2rem;
+  }
+
+  .quote-text {
+    font-family: var(--serif);
+    font-size: clamp(1.8rem, 3.5vw, 3rem);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--cream-light);
+    line-height: 1.5;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .quote-author {
+    font-size: var(--text-ui);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--amber);
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    padding: 4rem var(--page-gutter) 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    border-top: 1px solid var(--border);
+  }
+
+  .footer-brand {
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    color: var(--espresso);
+    margin-bottom: 0.5rem;
+  }
+
+  .footer-sub {
+    font-size: var(--text-ui);
+    color: var(--text-muted);
+  }
+
+  .footer-right {
+    text-align: right;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+    margin-bottom: 0.75rem;
+  }
+
+  .footer-links a {
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--text-muted);
+    transition: color var(--duration-fast) ease;
+  }
+
+  .footer-links a:hover { color: var(--espresso); }
+  .footer-links a:active { color: var(--terracotta); }
+
+  .footer-copy {
+    font-size: 0.75rem;
+    color: var(--border);
+  }
+
+  /* ─── SCROLL ANIMATIONS ─── */
+  section[id] {
+    scroll-margin-top: 5rem;
+  }
+
+  /* Hero entrance choreography */
+  .hero-left > * {
+    opacity: 0;
+    transform: translateY(24px);
+    animation: heroEntrance 0.9s var(--ease-out) forwards;
+  }
+
+  .hero-left > :nth-child(1) { animation-delay: 0.15s; }
+  .hero-left > :nth-child(2) { animation-delay: 0.35s; }
+  .hero-left > :nth-child(3) { animation-delay: 0.55s; }
+  .hero-left > :nth-child(4) { animation-delay: 0.75s; }
+
+  .hero-bottom-bar {
+    opacity: 0;
+    animation: heroEntrance 0.8s var(--ease-out) 0.6s forwards;
+  }
+
+  .hero-typo {
+    opacity: 0;
+    animation: fadeIn 1.4s var(--ease-out) 0.2s forwards;
+  }
+
+  @keyframes heroEntrance {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    to { opacity: 1; }
+  }
+
+  /* ─── SCROLL PROGRESS ─── */
+  .scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--terracotta);
+    transform-origin: left;
+    transform: scaleX(0);
+    z-index: 200;
+    pointer-events: none;
+  }
+
+  /* ─── SCROLL-DRIVEN ─── */
+  @supports (animation-timeline: scroll()) {
+    .scroll-progress {
+      animation: scrollProgress linear both;
+      animation-timeline: scroll();
+    }
+
+    @keyframes scrollProgress { to { transform: scaleX(1); } }
+  }
+
+  @supports (animation-timeline: view()) {
+    .tasting-visual .wheel-ring:nth-child(1) {
+      animation: scrollWheel linear both !important;
+      animation-timeline: view() !important;
+      animation-range: entry 0% exit 80% !important;
+    }
+
+    @keyframes scrollWheel {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(180deg); }
+    }
+
+    .quote-section::before {
+      animation: scrollFloat linear both !important;
+      animation-timeline: view() !important;
+      animation-range: entry 0% exit 100% !important;
+    }
+
+    @keyframes scrollFloat {
+      0% { transform: translateX(-50%) translateY(20px); }
+      50% { transform: translateX(-50%) translateY(-18px); }
+      100% { transform: translateX(-50%) translateY(8px); }
+    }
+  }
+
+  /* Timeline hover */
+  .timeline-item {
+    transition: background var(--duration-fast) ease;
+  }
+
+  .timeline-item:hover {
+    background: rgba(var(--terracotta-rgb), 0.03);
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s var(--ease-out),
+                transform 0.8s var(--ease-out);
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .reveal-stagger { transition-delay: var(--delay, 0ms); }
+
+  /* ─── FOCUS ─── */
+  :focus-visible {
+    outline: 2px solid var(--terracotta);
+    outline-offset: 3px;
+  }
+
+  .varieties :focus-visible,
+  .quote-section :focus-visible {
+    outline-color: var(--amber);
+  }
+
+  /* ─── REDUCED MOTION ─── */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1; transform: none; }
+    .hero-left > *, .hero-bottom-bar {
+      opacity: 1; transform: none;
+    }
+    .hero-typo { opacity: 1; }
+    .hero-canvas { display: none; }
+    .scroll-progress { display: none; }
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 1024px) {
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-right { min-height: 50vh; }
+    .hero-bottom-bar {
+      position: static;
+      border-top: 1px solid rgba(var(--cream-rgb), 0.08);
+    }
+    .history { grid-template-columns: 1fr; }
+    .history-sticky { position: static; }
+    .origins-grid { grid-template-columns: repeat(2, 1fr); }
+    .origin-cell:last-child { grid-column: span 1; }
+    .tasting { grid-template-columns: 1fr; }
+    .tasting-visual { max-width: 360px; margin: 0 auto; }
+    .brewing-header { grid-template-columns: 1fr; gap: 2rem; }
+    .brew-card:first-child { grid-template-columns: 1fr; }
+    .brew-card:first-child .brew-number {
+      grid-row: auto;
+      font-size: 3.5rem;
+      color: rgba(var(--amber-rgb), 0.2);
+    }
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links {
+      display: flex;
+      position: fixed;
+      inset: 0;
+      background: var(--cream);
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+      z-index: 99;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity var(--duration-fast) ease, visibility var(--duration-fast) ease;
+    }
+    .nav-links.open { opacity: 1; visibility: visible; pointer-events: auto; }
+    .nav-links a {
+      font-size: 1.1rem;
+      padding: 0.5rem 1rem;
+    }
+    .nav-hamburger { display: flex; z-index: 101; }
+
+    .hero-left { padding: 6rem 1.5rem 3rem; }
+    .hero-right { min-height: 36vh; }
+    .hero-bottom-bar { flex-wrap: wrap; }
+    .hero-stat { flex: 1 1 33%; min-width: 0; padding: 1rem 1.25rem; }
+    .hero-stat-num { font-size: 1.6rem; }
+
+    .origins-grid { grid-template-columns: 1fr; }
+    .origin-cell:first-child { grid-column: span 1; }
+    .origin-cell:last-child { grid-column: span 1; }
+    .brew-grid { grid-template-columns: 1fr; }
+    .varieties-header { flex-direction: column; gap: 1.5rem; }
+    .variety-card { flex: 0 0 85vw; }
+
+    .origin-tags { gap: 0.4rem; }
+    .origin-tag { padding: 0.5rem 1rem; font-size: 0.78rem; }
+
+    .tasting-visual { max-width: 280px; }
+
+    .brew-specs { flex-wrap: wrap; gap: 1.25rem; }
+
+    .quote-text { font-size: clamp(1.4rem, 5vw, 2rem); }
+
+    footer { flex-direction: column; gap: 2rem; align-items: start; }
+    .footer-right { text-align: left; }
+    .footer-links { flex-wrap: wrap; gap: 1.25rem; }
+    .footer-links a { padding: 0.25rem 0; }
+  }
+
+  @media (max-width: 400px) {
+    .hero-stat { flex: 1 1 100%; }
+    .hero-stat + .hero-stat { border-left: none; border-top: 1px solid rgba(var(--cream-rgb), 0.08); }
+    .hero-stat-num { font-size: 1.5rem; }
+    .hero-left { padding: 5.5rem 1.25rem 2.5rem; }
+    .variety-card { flex: 0 0 90vw; padding: 2rem 1.5rem; }
+    .brew-card { padding: 1.5rem; }
+    .brew-number { font-size: 2.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">跳转到主要内容</a>
+<div class="scroll-progress" aria-hidden="true"></div>
+
+<!-- NAV -->
+<nav id="nav" aria-label="主导航">
+  <a href="#" class="nav-logo">KAFÉA</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#history">历史</a></li>
+    <li><a href="#varieties">品种</a></li>
+    <li><a href="#origins">产地</a></li>
+    <li><a href="#brewing">冲泡</a></li>
+    <li><a href="#tasting">品鉴</a></li>
+  </ul>
+  <button class="nav-hamburger" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="打开导航菜单">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+      <path d="M4 6h16M4 12h16M4 18h16"/>
+    </svg>
+  </button>
+</nav>
+
+<main id="main-content">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">探索 · 品味 · 感悟</p>
+    <h1 class="hero-title">一颗果实<br>改变了<br><em>整个世界</em></h1>
+    <p class="hero-desc">从埃塞俄比亚高原上被偶然发现的红色浆果，到如今每天被消费超过二十亿杯的全球饮品——咖啡的故事，是一部关于人类好奇心与文明交融的史诗。</p>
+    <a href="#history" class="hero-cta">
+      开始探索
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <path d="M5 12h14M12 5l7 7-7 7"/>
+      </svg>
+    </a>
+  </div>
+  <div class="hero-right">
+    <canvas class="hero-canvas" id="heroCanvas"></canvas>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="hero-typo">咖啡</div>
+    </div>
+    <div class="hero-bottom-bar">
+      <div class="hero-stat">
+        <div class="hero-stat-num">20亿</div>
+        <div class="hero-stat-label">每日消费杯数</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">70+</div>
+        <div class="hero-stat-label">生产国家</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">1500</div>
+        <div class="hero-stat-label">年的历史</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HISTORY -->
+<section class="history" id="history">
+  <div class="history-sticky">
+    <p class="section-label reveal">咖啡编年史</p>
+    <h2 class="section-heading reveal">从牧羊人的<br><em>意外发现</em><br>到全球现象</h2>
+    <div class="divider reveal"></div>
+    <p class="history-text reveal">咖啡的历史跨越千年，从非洲之角的野生灌木，经由阿拉伯半岛的苏菲修道院传播至奥斯曼帝国的咖啡屋，再到欧洲启蒙运动时期的思想沙龙。每一杯咖啡都承载着文化、贸易与人类对味觉边界的不断探索。</p>
+  </div>
+  <ol class="timeline" role="list">
+    <li class="timeline-item reveal">
+      <div class="timeline-year">约 850</div>
+      <h3 class="timeline-title">埃塞俄比亚的传说</h3>
+      <div class="timeline-desc">牧羊人卡尔迪（Kaldi）注意到他的山羊吃了某种红色浆果后异常兴奋活跃，他亲自尝试后感受到了前所未有的精神振奋。这是关于咖啡最古老的传说。</div>
+    </li>
+    <li class="timeline-item reveal">
+      <div class="timeline-year">15 世纪</div>
+      <h3 class="timeline-title">也门苏菲派的修行饮品</h3>
+      <div class="timeline-desc">也门的苏菲派修行者开始系统性地饮用咖啡以助于夜间祈祷和冥想。摩卡港（Mocha）成为咖啡贸易的早期中心，也因此成为了咖啡的代名词。</div>
+    </li>
+    <li class="timeline-item reveal">
+      <div class="timeline-year">16 世纪</div>
+      <h3 class="timeline-title">奥斯曼帝国的咖啡屋</h3>
+      <div class="timeline-desc">伊斯坦布尔出现了世界上最早的咖啡屋——"Kiva Han"。咖啡屋迅速成为社交、辩论与商业活动的中心，被称为"学校般的智者聚会所"。</div>
+    </li>
+    <li class="timeline-item reveal">
+      <div class="timeline-year">1652</div>
+      <h3 class="timeline-title">欧洲咖啡浪潮</h3>
+      <div class="timeline-desc">伦敦开设了英格兰第一家咖啡屋。此后，巴黎的普罗科普咖啡馆（Le Procope）成为伏尔泰、卢梭等启蒙思想家的聚集地，咖啡与理性精神紧密相连。</div>
+    </li>
+    <li class="timeline-item reveal">
+      <div class="timeline-year">18-19 世纪</div>
+      <h3 class="timeline-title">殖民时代与全球种植</h3>
+      <div class="timeline-desc">荷兰人将咖啡引入印度尼西亚，法国人带到加勒比海，葡萄牙人传入巴西。咖啡种植园在全球热带地区扩张，巴西逐渐成为世界最大咖啡生产国。</div>
+    </li>
+    <li class="timeline-item reveal">
+      <div class="timeline-year">20 世纪至今</div>
+      <h3 class="timeline-title">三次咖啡浪潮</h3>
+      <div class="timeline-desc">第一波浪潮带来了速溶咖啡的便利；第二波以星巴克为代表，让意式浓缩走向主流；第三波浪潮则将咖啡视为手工艺品，强调产地、品种、处理法与冲泡工艺的精细表达。</div>
+    </li>
+  </ol>
+</section>
+
+<!-- VARIETIES -->
+<section class="varieties" id="varieties">
+  <div class="varieties-header">
+    <div>
+      <p class="section-label reveal">咖啡品种</p>
+      <h2 class="section-heading reveal">不同的豆，<br><em>不同的灵魂</em></h2>
+    </div>
+    <p class="reveal">全球已知的咖啡属植物超过 120 种，但真正具有商业价值的主要有两大品种。它们在风味、种植条件和经济价值上有着显著差异。</p>
+  </div>
+  <div class="varieties-scroll-wrap">
+  <div class="varieties-scroll" id="varietiesScroll">
+    <div class="variety-card reveal">
+      <svg class="variety-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <ellipse cx="24" cy="24" rx="10" ry="18" stroke="currentColor" stroke-width="1" fill="none" style="color:var(--amber)"/>
+        <path d="M24 6c0 0-3 8-3 18s3 18 3 18" stroke="currentColor" stroke-width="0.8" style="color:var(--amber-light)"/>
+      </svg>
+      <h3 class="variety-name">阿拉比卡</h3>
+      <div class="variety-latin">Coffea Arabica</div>
+      <div class="variety-desc">全球产量占比约 60-70%。原产于埃塞俄比亚高原，生长在海拔 800-2200 米的环境。风味复杂细腻，拥有丰富的酸质、花香与果香层次。</div>
+      <div class="variety-meta">
+        <div class="variety-meta-item">咖啡因<span class="variety-meta-val">1.2-1.5%</span></div>
+        <div class="variety-meta-item">染色体<span class="variety-meta-val">44 条</span></div>
+        <div class="variety-meta-item">全球占比<span class="variety-meta-val">~65%</span></div>
+      </div>
+    </div>
+    <div class="variety-card reveal">
+      <svg class="variety-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <ellipse cx="24" cy="24" rx="12" ry="16" stroke="currentColor" stroke-width="1" fill="none" style="color:var(--amber)"/>
+        <path d="M24 8c0 0-4 6-4 16s4 16 4 16" stroke="currentColor" stroke-width="0.8" style="color:var(--amber-light)"/>
+      </svg>
+      <h3 class="variety-name">罗布斯塔</h3>
+      <div class="variety-latin">Coffea Canephora</div>
+      <div class="variety-desc">占全球产量约 30-40%。原产于西非和中非低海拔地区，抗病虫害能力强。风味浓烈厚重，带有木质、坚果和巧克力调性，常用于浓缩咖啡拼配。</div>
+      <div class="variety-meta">
+        <div class="variety-meta-item">咖啡因<span class="variety-meta-val">2.2-2.7%</span></div>
+        <div class="variety-meta-item">染色体<span class="variety-meta-val">22 条</span></div>
+        <div class="variety-meta-item">全球占比<span class="variety-meta-val">~35%</span></div>
+      </div>
+    </div>
+    <div class="variety-card reveal">
+      <svg class="variety-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <ellipse cx="24" cy="24" rx="8" ry="14" stroke="currentColor" stroke-width="1" fill="none" style="color:var(--amber)"/>
+        <ellipse cx="24" cy="24" rx="5" ry="10" stroke="currentColor" stroke-width="0.6" fill="none" style="color:var(--amber-light)"/>
+      </svg>
+      <h3 class="variety-name">利比里卡</h3>
+      <div class="variety-latin">Coffea Liberica</div>
+      <div class="variety-desc">原产于利比里亚，豆粒是三者中最大的。风味独特且浓烈，带有烟熏、木质和花香特征。在东南亚尤其是菲律宾和马来西亚仍有一定种植规模。</div>
+      <div class="variety-meta">
+        <div class="variety-meta-item">咖啡因<span class="variety-meta-val">1.2-1.5%</span></div>
+        <div class="variety-meta-item">豆形<span class="variety-meta-val">不对称</span></div>
+        <div class="variety-meta-item">全球占比<span class="variety-meta-val">&lt;2%</span></div>
+      </div>
+    </div>
+    <div class="variety-card reveal">
+      <svg class="variety-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <ellipse cx="24" cy="24" rx="9" ry="15" stroke="currentColor" stroke-width="1" fill="none" style="color:var(--amber)"/>
+        <path d="M19 24h10M24 12v24" stroke="currentColor" stroke-width="0.6" style="color:var(--amber-light)"/>
+      </svg>
+      <h3 class="variety-name">艺伎 / 瑰夏</h3>
+      <div class="variety-latin">Geisha / Gesha</div>
+      <div class="variety-desc">阿拉比卡的珍稀变种，因2004年在巴拿马翡翠庄园（Hacienda La Esmeralda）的杯测比赛中一鸣惊人。以其出色的茉莉花香、佛手柑、热带水果风味著称，是精品咖啡中的传奇。</div>
+      <div class="variety-meta">
+        <div class="variety-meta-item">原产地<span class="variety-meta-val">埃塞俄比亚</span></div>
+        <div class="variety-meta-item">海拔<span class="variety-meta-val">1500m+</span></div>
+        <div class="variety-meta-item">价格<span class="variety-meta-val">极高</span></div>
+      </div>
+    </div>
+    <div class="variety-card reveal">
+      <svg class="variety-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <ellipse cx="24" cy="24" rx="10" ry="16" stroke="currentColor" stroke-width="1" fill="none" style="color:var(--amber)"/>
+        <path d="M18 18c4 4 8 4 12 0M18 30c4-4 8-4 12 0" stroke="currentColor" stroke-width="0.6" style="color:var(--amber-light)"/>
+      </svg>
+      <h3 class="variety-name">波旁</h3>
+      <div class="variety-latin">Bourbon</div>
+      <div class="variety-desc">与铁皮卡并列的最古老阿拉比卡品种之一，因留尼汪岛（旧称波旁岛）而得名。甜感突出，带有焦糖、红色水果和巧克力的风味，口感丝滑圆润。</div>
+      <div class="variety-meta">
+        <div class="variety-meta-item">变种<span class="variety-meta-val">红/黄/粉</span></div>
+        <div class="variety-meta-item">产量<span class="variety-meta-val">中等</span></div>
+        <div class="variety-meta-item">甜度<span class="variety-meta-val">高</span></div>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<!-- ORIGINS -->
+<section class="origins" id="origins">
+  <div class="origins-header">
+    <p class="section-label reveal">全球产地</p>
+    <h2 class="section-heading reveal">咖啡带上的<br><em>风土密码</em></h2>
+    <p class="reveal">咖啡生长于南北回归线之间的"咖啡带"（Coffee Belt）。海拔、土壤、降水、温度——每个产地的微气候都赋予了咖啡独特的风土个性。</p>
+  </div>
+  <div class="origins-grid">
+    <div class="origin-cell reveal">
+      <div class="origin-region">非洲</div>
+      <h3 class="origin-country">埃塞俄比亚</h3>
+      <div class="origin-desc">咖啡的诞生地。耶加雪菲（Yirgacheffe）与西达摩（Sidamo）产区以明亮的花香果酸著称。自然生长的传家宝品种（Heirloom）赋予了无穷的风味可能。</div>
+      <div class="origin-tags">
+        <span class="origin-tag">花香</span>
+        <span class="origin-tag">柑橘</span>
+        <span class="origin-tag">茶感</span>
+      </div>
+    </div>
+    <div class="origin-cell reveal">
+      <div class="origin-region">非洲</div>
+      <h3 class="origin-country">肯尼亚</h3>
+      <div class="origin-desc">以SL-28和SL-34品种闻名。高海拔种植带来浓郁明亮的酸质，黑醋栗和番茄般的复杂风味是其标志性特征。AA等级代表最大粒径的优质豆。</div>
+      <div class="origin-tags">
+        <span class="origin-tag">黑醋栗</span>
+        <span class="origin-tag">明亮酸质</span>
+        <span class="origin-tag">厚实</span>
+      </div>
+    </div>
+    <div class="origin-cell reveal">
+      <div class="origin-region">中南美洲</div>
+      <h3 class="origin-country">巴西</h3>
+      <div class="origin-desc">全球最大咖啡生产国，年产量占世界总量约三分之一。以坚果、巧克力和低酸度的均衡风味见长，是浓缩咖啡拼配的基石。桑托斯（Santos）为经典产区。</div>
+      <div class="origin-tags">
+        <span class="origin-tag">巧克力</span>
+        <span class="origin-tag">坚果</span>
+        <span class="origin-tag">低酸</span>
+      </div>
+    </div>
+    <div class="origin-cell reveal">
+      <div class="origin-region">中南美洲</div>
+      <h3 class="origin-country">哥伦比亚</h3>
+      <div class="origin-desc">安第斯山脉的多样微气候造就了丰富的风味光谱。惠兰（Huila）和娜玲珑（Nariño）产区以其平衡的甜感和水果调性赢得全球赞誉。</div>
+      <div class="origin-tags">
+        <span class="origin-tag">焦糖</span>
+        <span class="origin-tag">红色水果</span>
+        <span class="origin-tag">平衡</span>
+      </div>
+    </div>
+    <div class="origin-cell reveal">
+      <div class="origin-region">亚太</div>
+      <h3 class="origin-country">印度尼西亚</h3>
+      <div class="origin-desc">苏门答腊的曼特宁（Mandheling）以其浓郁醇厚的口感和独特的湿刨法处理闻名。低酸、厚重，带有泥土、香料和草本的风味。</div>
+      <div class="origin-tags">
+        <span class="origin-tag">醇厚</span>
+        <span class="origin-tag">泥土</span>
+        <span class="origin-tag">香料</span>
+      </div>
+    </div>
+    <div class="origin-cell reveal">
+      <div class="origin-region">中美洲</div>
+      <h3 class="origin-country">巴拿马</h3>
+      <div class="origin-desc">翡翠庄园的瑰夏品种震撼了精品咖啡界。波奎特（Boquete）产区拥有理想的高海拔与云雾微气候，产出的咖啡常在国际竞赛中创下拍卖价格纪录。</div>
+      <div class="origin-tags">
+        <span class="origin-tag">茉莉</span>
+        <span class="origin-tag">佛手柑</span>
+        <span class="origin-tag">精品</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BREWING -->
+<section class="brewing" id="brewing">
+  <div class="brewing-header">
+    <div>
+      <p class="section-label reveal">冲泡方法</p>
+      <h2 class="section-heading reveal">水与咖啡的<br><em>对话方式</em></h2>
+    </div>
+    <p class="reveal">不同的冲泡方法就像不同的语言，它们用各自的方式诠释同一颗咖啡豆。温度、时间、压力、研磨度——每个变量的微调都会带来截然不同的风味表达。</p>
+  </div>
+  <div class="brew-grid">
+    <div class="brew-card reveal">
+      <div class="brew-number">01</div>
+      <h3 class="brew-name">手冲滴滤</h3>
+      <div class="brew-name-en">Pour Over / Drip</div>
+      <div class="brew-desc">最能展现咖啡产地风味的冲泡方式。热水以稳定的流速通过咖啡粉层，萃取出层次分明的风味。V60、Chemex、Kalita Wave 是最经典的器具。注水手法、水温和研磨度是关键变量。</div>
+      <div class="brew-specs">
+        <div class="brew-spec">水温<strong>90-96°C</strong></div>
+        <div class="brew-spec">研磨<strong>中细</strong></div>
+        <div class="brew-spec">时间<strong>2.5-4 分钟</strong></div>
+      </div>
+    </div>
+    <div class="brew-card reveal">
+      <div class="brew-number">02</div>
+      <h3 class="brew-name">意式浓缩</h3>
+      <div class="brew-name-en">Espresso</div>
+      <div class="brew-desc">以 9 个大气压的高压将热水迅速推过极细的咖啡粉饼，在 25-30 秒内萃取出约 30ml 的浓缩液。表面金黄的油脂（Crema）是其标志。拿铁、卡布奇诺、美式等经典饮品都以此为基底。</div>
+      <div class="brew-specs">
+        <div class="brew-spec">压力<strong>9 bar</strong></div>
+        <div class="brew-spec">研磨<strong>极细</strong></div>
+        <div class="brew-spec">时间<strong>25-30 秒</strong></div>
+      </div>
+    </div>
+    <div class="brew-card reveal">
+      <div class="brew-number">03</div>
+      <h3 class="brew-name">法压壶</h3>
+      <div class="brew-name-en">French Press</div>
+      <div class="brew-desc">最简单直接的浸泡式萃取法。粗研磨的咖啡粉在热水中充分浸泡后，用金属滤网压下分离。保留了咖啡的油脂和细微颗粒，口感醇厚饱满，能充分体现豆子的本质特性。</div>
+      <div class="brew-specs">
+        <div class="brew-spec">水温<strong>93-96°C</strong></div>
+        <div class="brew-spec">研磨<strong>粗</strong></div>
+        <div class="brew-spec">时间<strong>4 分钟</strong></div>
+      </div>
+    </div>
+    <div class="brew-card reveal">
+      <div class="brew-number">04</div>
+      <h3 class="brew-name">冷萃</h3>
+      <div class="brew-name-en">Cold Brew</div>
+      <div class="brew-desc">用室温或冰水长时间浸泡咖啡粉，通过时间而非温度来完成萃取。极低的酸度和丝滑的口感是其魅力所在。浓缩冷萃可以加水、加奶或调配成各种创意饮品。</div>
+      <div class="brew-specs">
+        <div class="brew-spec">水温<strong>室温/冰水</strong></div>
+        <div class="brew-spec">研磨<strong>粗</strong></div>
+        <div class="brew-spec">时间<strong>12-24 小时</strong></div>
+      </div>
+    </div>
+    <div class="brew-card reveal">
+      <div class="brew-number">05</div>
+      <h3 class="brew-name">虹吸壶</h3>
+      <div class="brew-name-en">Siphon / Vacuum</div>
+      <div class="brew-desc">利用真空原理的戏剧性冲泡方式。下壶加热产生蒸汽压力将水推入上壶与咖啡粉接触，熄火后真空效应将咖啡液吸回下壶。干净、明亮且带有戏剧性的仪式感。</div>
+      <div class="brew-specs">
+        <div class="brew-spec">水温<strong>90-94°C</strong></div>
+        <div class="brew-spec">研磨<strong>中</strong></div>
+        <div class="brew-spec">时间<strong>1-1.5 分钟</strong></div>
+      </div>
+    </div>
+    <div class="brew-card reveal">
+      <div class="brew-number">06</div>
+      <h3 class="brew-name">摩卡壶</h3>
+      <div class="brew-name-en">Moka Pot</div>
+      <div class="brew-desc">意大利家庭的经典咖啡器具，由 Alfonso Bialetti 于 1933 年发明。利用蒸汽压力（约 1.5 bar）将水推过咖啡粉。萃取出的咖啡浓度介于滴滤和意式浓缩之间，口感浓烈而富有特色。</div>
+      <div class="brew-specs">
+        <div class="brew-spec">压力<strong>~1.5 bar</strong></div>
+        <div class="brew-spec">研磨<strong>中细</strong></div>
+        <div class="brew-spec">时间<strong>3-5 分钟</strong></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TASTING -->
+<section class="tasting" id="tasting">
+  <div class="tasting-visual reveal">
+    <div class="flavor-wheel">
+      <div class="wheel-ring"></div>
+      <div class="wheel-ring"></div>
+      <div class="wheel-ring"></div>
+      <div class="wheel-ring">
+        <span class="wheel-center">风味<br>之轮</span>
+      </div>
+      <span class="wheel-label">花香 Floral</span>
+      <span class="wheel-label">果香 Fruity</span>
+      <span class="wheel-label">甜感 Sweet</span>
+      <span class="wheel-label">坚果 Nutty</span>
+      <span class="wheel-label">可可 Cocoa</span>
+      <span class="wheel-label">香料 Spicy</span>
+    </div>
+  </div>
+  <div class="tasting-content">
+    <p class="section-label reveal">品鉴指南</p>
+    <h2 class="section-heading reveal">训练你的<br><em>咖啡味蕾</em></h2>
+    <p class="reveal tasting-intro">
+      专业杯测（Cupping）是评价咖啡品质的标准方法，但日常品鉴也可以遵循类似的步骤来加深对咖啡风味的理解。
+    </p>
+    <ol class="taste-steps">
+      <li class="taste-step reveal">
+        <span class="taste-step-num" aria-hidden="true">1</span>
+        <div class="taste-step-text"><strong>闻干香</strong> — 研磨后立即嗅闻咖啡粉的干香气。新鲜烘焙的豆子会释放出强烈且复杂的香气分子。</div>
+      </li>
+      <li class="taste-step reveal">
+        <span class="taste-step-num" aria-hidden="true">2</span>
+        <div class="taste-step-text"><strong>闻湿香</strong> — 注入热水后，用汤匙拨开咖啡粉层（Break），深吸一口湿润的蒸汽。这一刻的香气往往最为浓郁。</div>
+      </li>
+      <li class="taste-step reveal">
+        <span class="taste-step-num" aria-hidden="true">3</span>
+        <div class="taste-step-text"><strong>啜吸品尝</strong> — 用汤匙大力啜吸咖啡液，使其雾化布满整个口腔。感受酸度（Acidity）、甜度（Sweetness）和苦度（Bitterness）的平衡。</div>
+      </li>
+      <li class="taste-step reveal">
+        <span class="taste-step-num" aria-hidden="true">4</span>
+        <div class="taste-step-text"><strong>感受口感</strong> — 注意咖啡液在口中的重量与质地。轻盈如茶、中等如果汁，还是浓厚如牛奶？这就是所谓的"醇厚度"（Body）。</div>
+      </li>
+      <li class="taste-step reveal">
+        <span class="taste-step-num" aria-hidden="true">5</span>
+        <div class="taste-step-text"><strong>回味余韵</strong> — 吞咽后留在口中的风味持续时间和变化。优秀的咖啡会有悠长而愉悦的余韵（Aftertaste），有时还会带来新的风味层次。</div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- QUOTE -->
+<section class="quote-section">
+  <blockquote class="reveal">
+    <p class="quote-text" lang="en">Coffee is far more than a beverage.<br>It is an invitation to life.</p>
+    <footer><cite class="quote-author">— Bent Stiansen</cite></footer>
+  </blockquote>
+</section>
+
+<!-- FOOTER -->
+</main>
+<footer>
+  <div>
+    <div class="footer-brand">KAFÉA</div>
+    <div class="footer-sub">咖啡的艺术与科学</div>
+  </div>
+  <div class="footer-right">
+    <ul class="footer-links">
+      <li><a href="#history">历史</a></li>
+      <li><a href="#varieties">品种</a></li>
+      <li><a href="#origins">产地</a></li>
+      <li><a href="#brewing">冲泡</a></li>
+      <li><a href="#tasting">品鉴</a></li>
+    </ul>
+    <p class="footer-copy">&copy; 2026 KAFÉA. 以热爱之名，敬咖啡之美。</p>
+  </div>
+</footer>
+
+<script>
+// ─── HERO PARALLAX / WEBGL ───
+const heroTypo = document.querySelector('.hero-typo');
+const heroCanvas = document.getElementById('heroCanvas');
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+if (heroCanvas && !prefersReducedMotion) {
+  const gl = heroCanvas.getContext('webgl2') || heroCanvas.getContext('webgl');
+  if (gl) {
+    // Hide fallback text when WebGL active
+    if (heroTypo) heroTypo.style.display = 'none';
+
+    const vsSrc = 'attribute vec2 p;void main(){gl_Position=vec4(p,0,1);}';
+    const fsSrc = [
+      'precision highp float;',
+      'uniform float t;uniform vec2 r;uniform vec2 m;',
+      'float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}',
+      'float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);',
+      'return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}',
+      'float fb(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p=p*2.+100.;a*=.5;}return v;}',
+      'void main(){',
+      '  vec2 uv=gl_FragCoord.xy/r,p=uv*3.;float T=t*.06;',
+      '  float q=fb(p+T),R=fb(p+q+vec2(1.7,9.2)+T*.15),f=fb(p+R+vec2(8.3,2.8)+T*.12);',
+      '  vec2 mp=m/r;f+=.06*smoothstep(.2,.0,length(uv-mp));',
+      '  vec3 c=mix(vec3(.102,.059,.039),vec3(.24,.17,.13),clamp(f*f*4.,0.,1.));',
+      '  c=mix(c,vec3(.831,.647,.455),clamp(f*f*f*6.,0.,1.)*.35);',
+      '  c=mix(c,vec3(.769,.365,.243),clamp(pow(f,8.)*20.,0.,1.)*.12);',
+      '  gl_FragColor=vec4(c,1.);}'
+    ].join('\n');
+
+    function mkShader(type, src) {
+      const s = gl.createShader(type);
+      gl.shaderSource(s, src);
+      gl.compileShader(s);
+      return s;
+    }
+
+    const prog = gl.createProgram();
+    gl.attachShader(prog, mkShader(gl.VERTEX_SHADER, vsSrc));
+    gl.attachShader(prog, mkShader(gl.FRAGMENT_SHADER, fsSrc));
+    gl.linkProgram(prog);
+    gl.useProgram(prog);
+
+    const buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,1,1]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(prog, 'p');
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+    const uT = gl.getUniformLocation(prog, 't');
+    const uR = gl.getUniformLocation(prog, 'r');
+    const uM = gl.getUniformLocation(prog, 'm');
+
+    let mouse = [0, 0];
+    heroCanvas.addEventListener('mousemove', e => {
+      const rc = heroCanvas.getBoundingClientRect();
+      mouse = [e.clientX - rc.left, rc.height - (e.clientY - rc.top)];
+    });
+
+    function resize() {
+      const dpr = Math.min(devicePixelRatio, 1.5);
+      heroCanvas.width = heroCanvas.clientWidth * dpr;
+      heroCanvas.height = heroCanvas.clientHeight * dpr;
+      gl.viewport(0, 0, heroCanvas.width, heroCanvas.height);
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    let vis = true;
+    const vObs = new IntersectionObserver(([e]) => { vis = e.isIntersecting; }, { threshold: 0 });
+    vObs.observe(heroCanvas);
+
+    const t0 = performance.now();
+    (function frame() {
+      if (vis) {
+        const dpr = Math.min(devicePixelRatio, 1.5);
+        gl.uniform1f(uT, (performance.now() - t0) / 1000);
+        gl.uniform2f(uR, heroCanvas.width, heroCanvas.height);
+        gl.uniform2f(uM, mouse[0] * dpr, mouse[1] * dpr);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      }
+      requestAnimationFrame(frame);
+    })();
+  } else if (heroTypo && !prefersReducedMotion) {
+    // WebGL not available: JS parallax fallback
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      if (y < innerHeight) heroTypo.style.transform = `translateY(${y * 0.15}px)`;
+    }, { passive: true });
+  }
+} else if (heroTypo && !prefersReducedMotion) {
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    if (y < innerHeight) heroTypo.style.transform = `translateY(${y * 0.15}px)`;
+  }, { passive: true });
+}
+
+// ─── NAV SCROLL ───
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+}, { passive: true });
+
+// ─── HAMBURGER TOGGLE ───
+const navToggle = document.getElementById('navToggle');
+const navLinks = document.getElementById('navLinks');
+
+navToggle.addEventListener('click', () => {
+  const isOpen = navLinks.classList.toggle('open');
+  navToggle.setAttribute('aria-expanded', isOpen);
+  navToggle.setAttribute('aria-label', isOpen ? '关闭导航菜单' : '打开导航菜单');
+  // Toggle icon between hamburger and close
+  const svg = navToggle.querySelector('svg');
+  svg.innerHTML = isOpen
+    ? '<path d="M6 6l12 12M6 18L18 6"/>'
+    : '<path d="M4 6h16M4 12h16M4 18h16"/>';
+});
+
+// Close mobile nav when a link is clicked
+navLinks.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    navToggle.setAttribute('aria-expanded', 'false');
+    navToggle.setAttribute('aria-label', '打开导航菜单');
+    navToggle.querySelector('svg').innerHTML = '<path d="M4 6h16M4 12h16M4 18h16"/>';
+  });
+});
+
+// ─── VARIETIES SCROLL FADE ───
+const scrollWrap = document.querySelector('.varieties-scroll-wrap');
+const scrollEl = document.getElementById('varietiesScroll');
+
+function checkScrollEnd() {
+  if (!scrollEl || !scrollWrap) return;
+  const atEnd = scrollEl.scrollLeft + scrollEl.clientWidth >= scrollEl.scrollWidth - 10;
+  scrollWrap.classList.toggle('scrolled-end', atEnd);
+}
+
+if (scrollEl) {
+  scrollEl.addEventListener('scroll', checkScrollEnd, { passive: true });
+  checkScrollEnd();
+}
+
+// ─── REVEAL ON SCROLL ───
+const revealEls = document.querySelectorAll('.reveal');
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      const siblings = entry.target.parentElement.querySelectorAll('.reveal');
+      const idx = Array.from(siblings).indexOf(entry.target);
+      entry.target.style.setProperty('--delay', `${idx * 80}ms`);
+      entry.target.classList.add('reveal-stagger');
+      requestAnimationFrame(() => {
+        entry.target.classList.add('visible');
+      });
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+revealEls.forEach(el => revealObserver.observe(el));
+
+// ─── HORIZONTAL DRAG SCROLL ───
+let isDown = false, startX, scrollLeft;
+
+scrollEl.addEventListener('mousedown', (e) => {
+  isDown = true;
+  scrollEl.style.cursor = 'grabbing';
+  startX = e.pageX - scrollEl.offsetLeft;
+  scrollLeft = scrollEl.scrollLeft;
+});
+
+scrollEl.addEventListener('mouseleave', () => { isDown = false; scrollEl.style.cursor = 'grab'; });
+scrollEl.addEventListener('mouseup', () => { isDown = false; scrollEl.style.cursor = 'grab'; });
+scrollEl.addEventListener('mousemove', (e) => {
+  if (!isDown) return;
+  e.preventDefault();
+  const x = e.pageX - scrollEl.offsetLeft;
+  scrollEl.scrollLeft = scrollLeft - (x - startX) * 1.5;
+});
+
+// ─── SMOOTH ANCHOR SCROLL ───
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+
+// ─── STAT COUNTER ───
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    entry.target.querySelectorAll('.hero-stat-num').forEach(el => {
+      const text = el.textContent;
+      const match = text.match(/^(\d+)/);
+      if (!match) return;
+      const target = parseInt(match[1], 10);
+      const suffix = text.slice(match[1].length);
+      const duration = 1200;
+      const start = performance.now();
+      el.textContent = '0' + suffix;
+      function tick(now) {
+        const t = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - t, 4);
+        el.textContent = Math.round(target * eased) + suffix;
+        if (t < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    });
+    counterObserver.unobserve(entry.target);
+  });
+}, { threshold: 0.5 });
+
+const bottomBar = document.querySelector('.hero-bottom-bar');
+if (bottomBar) counterObserver.observe(bottomBar);
+
+// ─── EASTER EGG ───
+console.log(
+  '%c☕ KAFÉA',
+  'font-size:2rem;font-weight:bold;color:#C45D3E;font-family:Georgia,serif'
+);
+console.log(
+  '%c一切始于一颗被好奇心驱动的浆果。\n如果你也对代码有同样的好奇心，欢迎查看源码。',
+  'font-size:0.85rem;color:#7A6A5A;line-height:1.6'
+);
+</script>
+
+</body>
+</html>

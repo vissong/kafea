@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KAFÉA Design Tokens — 设计规范</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* ════════════════════════════════════════════
+     KAFÉA Design Tokens
+     复制以下 :root 块到任意项目即可复用
+     ════════════════════════════════════════════ */
+  :root {
+    /* ── 调色板 ── */
+    --cream: #F5F0E8;
+    --cream-light: #FAF7F2;
+    --espresso: #1A0F0A;
+    --espresso-mid: #3D2B22;
+    --terracotta: #C45D3E;
+    --terracotta-light: #D4785E;
+    --amber: #D4A574;
+    --amber-light: #E8C9A0;
+    --sage-dark: #5C6B45;
+
+    /* ── 语义色 ── */
+    --text-body: #3A2A20;
+    --text-muted: #7A6A5A;
+    --border: #DDD5C8;
+
+    /* ── RGB 通道（用于 alpha 合成）── */
+    --cream-rgb: 245, 240, 232;
+    --amber-rgb: 212, 165, 116;
+    --terracotta-rgb: 196, 93, 62;
+
+    /* ── 字体 ── */
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'Outfit', system-ui, sans-serif;
+
+    /* ── 字号 ── */
+    --label-size: 0.75rem;  /* 12px — 标签、元数据键 */
+    --text-ui: 0.8rem;      /* 12.8px — 导航、按钮、小型 UI */
+    --text-sm: 0.9rem;      /* 14.4px — 卡片描述文本 */
+    --text-base: 0.95rem;   /* 15.2px — 正文、数据值 */
+    --text-lg: 1.05rem;     /* 16.8px — 引导段落、前言 */
+
+    /* ── 间距 ── */
+    --page-gutter: clamp(2rem, 6vw, 6rem);
+    --section-pad: clamp(4rem, 10vw, 10rem);
+
+    /* ── 动效 ── */
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --duration-fast: 0.3s;
+    --duration-normal: 0.4s;
+  }
+
+  /* ── 页面基础 ── */
+  *,*::before,*::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { background: var(--cream); }
+
+  body {
+    font-family: var(--sans);
+    color: var(--text-body);
+    line-height: 1.7;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 4rem var(--page-gutter) 6rem;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: var(--terracotta);
+    color: var(--cream-light);
+  }
+
+  /* ── 规范页样式 ── */
+  .spec-header {
+    margin-bottom: 5rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .spec-brand {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    color: var(--espresso);
+    margin-bottom: 0.5rem;
+  }
+
+  .spec-title {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 300;
+    color: var(--espresso);
+    line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+
+  .spec-title em { font-style: italic; font-weight: 400; color: var(--terracotta); }
+
+  .spec-desc {
+    font-size: var(--text-lg);
+    color: var(--text-muted);
+    max-width: 600px;
+    line-height: 1.8;
+  }
+
+  .section {
+    margin-bottom: 5rem;
+  }
+
+  .section-title {
+    font-family: var(--serif);
+    font-size: 1.6rem;
+    font-weight: 400;
+    color: var(--espresso);
+    margin-bottom: 0.5rem;
+  }
+
+  .section-sub {
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+    margin-bottom: 2.5rem;
+  }
+
+  /* ── 色板 ── */
+  .color-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .color-card {
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+
+  .color-swatch {
+    height: 100px;
+    position: relative;
+  }
+
+  .color-swatch::after {
+    content: attr(data-contrast);
+    position: absolute;
+    bottom: 0.5rem;
+    right: 0.75rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.05em;
+    opacity: 0.7;
+  }
+
+  .color-swatch[data-on-dark]::after { color: var(--cream-light); }
+  .color-swatch:not([data-on-dark])::after { color: var(--espresso); }
+
+  .color-info {
+    padding: 0.85rem 1rem;
+    background: var(--cream-light);
+  }
+
+  .color-name {
+    font-weight: 500;
+    font-size: var(--text-sm);
+    color: var(--espresso);
+  }
+
+  .color-token {
+    font-family: 'SF Mono', 'Fira Code', monospace;
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    margin-top: 0.15rem;
+  }
+
+  .color-hex {
+    font-family: 'SF Mono', 'Fira Code', monospace;
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    float: right;
+    margin-top: 0.15rem;
+  }
+
+  /* ── Alpha 合成示例 ── */
+  .alpha-row {
+    display: flex;
+    gap: 2px;
+    margin-bottom: 1.5rem;
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+
+  .alpha-cell {
+    flex: 1;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'SF Mono', 'Fira Code', monospace;
+    font-size: 0.65rem;
+    color: var(--cream-light);
+  }
+
+  .alpha-label {
+    font-size: var(--label-size);
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 0.5rem;
+  }
+
+  /* ── 字体展示 ── */
+  .type-specimen {
+    margin-bottom: 2.5rem;
+    padding: 2rem;
+    border: 1px solid var(--border);
+  }
+
+  .type-name {
+    font-size: var(--label-size);
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 1.5rem;
+  }
+
+  .type-display {
+    line-height: 1.15;
+    color: var(--espresso);
+    margin-bottom: 1rem;
+  }
+
+  .type-body {
+    color: var(--text-muted);
+    max-width: 560px;
+  }
+
+  /* ── 字号标尺 ── */
+  .scale-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .scale-table th {
+    text-align: left;
+    font-size: var(--label-size);
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    padding: 0.75rem 0;
+    border-bottom: 2px solid var(--border);
+  }
+
+  .scale-table td {
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--border);
+    vertical-align: baseline;
+  }
+
+  .scale-table td:first-child {
+    font-family: 'SF Mono', 'Fira Code', monospace;
+    font-size: 0.78rem;
+    color: var(--terracotta);
+    white-space: nowrap;
+    width: 160px;
+  }
+
+  .scale-table td:nth-child(2) {
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+    width: 200px;
+  }
+
+  .scale-table td:last-child {
+    color: var(--espresso);
+  }
+
+  /* ── 间距展示 ── */
+  .spacing-demo {
+    display: flex;
+    gap: 2rem;
+    align-items: end;
+    margin-bottom: 2rem;
+  }
+
+  .spacing-item {
+    text-align: center;
+  }
+
+  .spacing-bar {
+    background: var(--terracotta);
+    opacity: 0.2;
+    width: 48px;
+    margin: 0 auto 0.75rem;
+    border-radius: 2px;
+  }
+
+  .spacing-value {
+    font-family: 'SF Mono', 'Fira Code', monospace;
+    font-size: 0.72rem;
+    color: var(--text-muted);
+  }
+
+  .spacing-label {
+    font-size: var(--label-size);
+    color: var(--espresso);
+    margin-top: 0.25rem;
+  }
+
+  /* ── 动效展示 ── */
+  .motion-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .motion-card {
+    border: 1px solid var(--border);
+    padding: 1.5rem;
+  }
+
+  .motion-label {
+    font-size: var(--label-size);
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 1rem;
+  }
+
+  .motion-preview {
+    height: 48px;
+    display: flex;
+    align-items: center;
+    margin-bottom: 1rem;
+  }
+
+  .motion-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--terracotta);
+  }
+
+  .motion-card:hover .motion-dot {
+    transform: translateX(200px);
+  }
+
+  .motion-dot.ease-out { transition: transform 0.8s var(--ease-out); }
+  .motion-dot.fast { transition: transform var(--duration-fast) var(--ease-out); }
+  .motion-dot.normal { transition: transform var(--duration-normal) var(--ease-out); }
+
+  .motion-value {
+    font-family: 'SF Mono', 'Fira Code', monospace;
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  /* ── 代码块 ── */
+  .code-block {
+    background: var(--espresso);
+    color: rgba(var(--cream-rgb), 0.8);
+    font-family: 'SF Mono', 'Fira Code', monospace;
+    font-size: 0.78rem;
+    line-height: 1.8;
+    padding: 2rem;
+    overflow-x: auto;
+    margin-top: 2.5rem;
+    white-space: pre;
+  }
+
+  .code-comment { color: rgba(var(--cream-rgb), 0.35); }
+  .code-prop { color: var(--amber); }
+  .code-val { color: var(--terracotta-light); }
+
+  /* ── 用法指南 ── */
+  .usage-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+  }
+
+  .usage-card {
+    border: 1px solid var(--border);
+    padding: 1.5rem;
+  }
+
+  .usage-card h4 {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--espresso);
+    margin-bottom: 0.75rem;
+  }
+
+  .usage-card p {
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+
+  .usage-card code {
+    font-family: 'SF Mono', 'Fira Code', monospace;
+    font-size: 0.78rem;
+    background: rgba(var(--terracotta-rgb), 0.08);
+    color: var(--terracotta);
+    padding: 0.1rem 0.4rem;
+    border-radius: 2px;
+  }
+
+  /* ── 响应式 ── */
+  @media (max-width: 768px) {
+    .color-grid { grid-template-columns: repeat(2, 1fr); }
+    .usage-grid { grid-template-columns: 1fr; }
+    .spacing-demo { flex-wrap: wrap; }
+  }
+
+  @media (max-width: 480px) {
+    .color-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="spec-header">
+  <div class="spec-brand">KAFÉA</div>
+  <h1 class="spec-title">Design Tokens <em>规范文档</em></h1>
+  <p class="spec-desc">KAFÉA 视觉体系的完整 token 定义。复制 <code>:root</code> 块到任意项目的 CSS 中即可复用整套设计语言。</p>
+</header>
+
+<!-- ═══ COLORS ═══ -->
+<section class="section">
+  <h2 class="section-title">调色板 Palette</h2>
+  <p class="section-sub">9 个核心色 + 3 个语义色。暖色调咖啡系，无纯黑纯白。</p>
+
+  <div class="color-grid">
+    <div class="color-card">
+      <div class="color-swatch" style="background:#F5F0E8" data-contrast="底色"></div>
+      <div class="color-info">
+        <div class="color-name">Cream<span class="color-hex">#F5F0E8</span></div>
+        <div class="color-token">--cream</div>
+      </div>
+    </div>
+    <div class="color-card">
+      <div class="color-swatch" style="background:#FAF7F2" data-contrast="浅底色"></div>
+      <div class="color-info">
+        <div class="color-name">Cream Light<span class="color-hex">#FAF7F2</span></div>
+        <div class="color-token">--cream-light</div>
+      </div>
+    </div>
+    <div class="color-card">
+      <div class="color-swatch" style="background:#1A0F0A" data-on-dark data-contrast="深色块"></div>
+      <div class="color-info">
+        <div class="color-name">Espresso<span class="color-hex">#1A0F0A</span></div>
+        <div class="color-token">--espresso</div>
+      </div>
+    </div>
+    <div class="color-card">
+      <div class="color-swatch" style="background:#3D2B22" data-on-dark data-contrast="中深色"></div>
+      <div class="color-info">
+        <div class="color-name">Espresso Mid<span class="color-hex">#3D2B22</span></div>
+        <div class="color-token">--espresso-mid</div>
+      </div>
+    </div>
+    <div class="color-card">
+      <div class="color-swatch" style="background:#C45D3E" data-on-dark data-contrast="强调色"></div>
+      <div class="color-info">
+        <div class="color-name">Terracotta<span class="color-hex">#C45D3E</span></div>
+        <div class="color-token">--terracotta</div>
+      </div>
+    </div>
+    <div class="color-card">
+      <div class="color-swatch" style="background:#D4785E" data-on-dark data-contrast="强调浅"></div>
+      <div class="color-info">
+        <div class="color-name">Terracotta Light<span class="color-hex">#D4785E</span></div>
+        <div class="color-token">--terracotta-light</div>
+      </div>
+    </div>
+    <div class="color-card">
+      <div class="color-swatch" style="background:#D4A574" data-on-dark data-contrast="辅助色"></div>
+      <div class="color-info">
+        <div class="color-name">Amber<span class="color-hex">#D4A574</span></div>
+        <div class="color-token">--amber</div>
+      </div>
+    </div>
+    <div class="color-card">
+      <div class="color-swatch" style="background:#E8C9A0" data-contrast="辅助浅"></div>
+      <div class="color-info">
+        <div class="color-name">Amber Light<span class="color-hex">#E8C9A0</span></div>
+        <div class="color-token">--amber-light</div>
+      </div>
+    </div>
+    <div class="color-card">
+      <div class="color-swatch" style="background:#5C6B45" data-on-dark data-contrast="点缀色"></div>
+      <div class="color-info">
+        <div class="color-name">Sage Dark<span class="color-hex">#5C6B45</span></div>
+        <div class="color-token">--sage-dark</div>
+      </div>
+    </div>
+    <div class="color-card">
+      <div class="color-swatch" style="background:#3A2A20" data-on-dark data-contrast="正文"></div>
+      <div class="color-info">
+        <div class="color-name">Text Body<span class="color-hex">#3A2A20</span></div>
+        <div class="color-token">--text-body</div>
+      </div>
+    </div>
+    <div class="color-card">
+      <div class="color-swatch" style="background:#7A6A5A" data-on-dark data-contrast="辅助文"></div>
+      <div class="color-info">
+        <div class="color-name">Text Muted<span class="color-hex">#7A6A5A</span></div>
+        <div class="color-token">--text-muted</div>
+      </div>
+    </div>
+    <div class="color-card">
+      <div class="color-swatch" style="background:#DDD5C8" data-contrast="边框"></div>
+      <div class="color-info">
+        <div class="color-name">Border<span class="color-hex">#DDD5C8</span></div>
+        <div class="color-token">--border</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ALPHA ═══ -->
+<section class="section">
+  <h2 class="section-title">Alpha 合成 Compositing</h2>
+  <p class="section-sub">在深色背景上使用 <code>rgba(var(--cream-rgb), 0.65)</code> 语法创建透明变体。</p>
+
+  <div class="alpha-label">--cream-rgb 在 espresso 上</div>
+  <div class="alpha-row">
+    <div class="alpha-cell" style="background:rgba(245,240,232,0.06)">0.06</div>
+    <div class="alpha-cell" style="background:rgba(245,240,232,0.08)">0.08</div>
+    <div class="alpha-cell" style="background:rgba(245,240,232,0.1)">0.1</div>
+    <div class="alpha-cell" style="background:rgba(245,240,232,0.2)">0.2</div>
+    <div class="alpha-cell" style="background:rgba(245,240,232,0.35)">0.35</div>
+    <div class="alpha-cell" style="background:rgba(245,240,232,0.55)">0.55</div>
+    <div class="alpha-cell" style="background:rgba(245,240,232,0.65)">0.65</div>
+    <div class="alpha-cell" style="background:rgba(245,240,232,0.7)">0.7</div>
+    <div class="alpha-cell" style="background:rgba(245,240,232,0.92);color:var(--espresso)">0.92</div>
+  </div>
+
+  <div class="alpha-label">--amber-rgb 在 espresso 上</div>
+  <div class="alpha-row">
+    <div class="alpha-cell" style="background:rgba(212,165,116,0.06)">0.06</div>
+    <div class="alpha-cell" style="background:rgba(212,165,116,0.15)">0.15</div>
+    <div class="alpha-cell" style="background:rgba(212,165,116,0.2)">0.2</div>
+    <div class="alpha-cell" style="background:rgba(212,165,116,0.3)">0.3</div>
+  </div>
+
+  <div class="alpha-label">--terracotta-rgb 在 espresso 上</div>
+  <div class="alpha-row">
+    <div class="alpha-cell" style="background:rgba(196,93,62,0.03)">0.03</div>
+    <div class="alpha-cell" style="background:rgba(196,93,62,0.08)">0.08</div>
+    <div class="alpha-cell" style="background:rgba(196,93,62,0.15)">0.15</div>
+    <div class="alpha-cell" style="background:rgba(196,93,62,0.2)">0.2</div>
+  </div>
+</section>
+
+<!-- ═══ TYPOGRAPHY ═══ -->
+<section class="section">
+  <h2 class="section-title">字体 Typography</h2>
+  <p class="section-sub">衬线标题 + 无衬线正文的经典搭配。</p>
+
+  <div class="type-specimen">
+    <div class="type-name">Display — Cormorant Garamond</div>
+    <div class="type-display" style="font-family:var(--serif);font-size:clamp(2.5rem,5vw,4rem);font-weight:300">
+      一颗果实改变了<em style="font-weight:400;color:var(--terracotta)">整个世界</em>
+    </div>
+    <div class="type-body">用于标题、引用、装饰性数字。Weight 300（标题）和 400 italic（强调）。高对比度衬线在大字号下有铜版画气质。</div>
+  </div>
+
+  <div class="type-specimen">
+    <div class="type-name">Body — Outfit</div>
+    <div class="type-display" style="font-family:var(--sans);font-size:1.4rem;font-weight:400;line-height:1.7">
+      咖啡的历史跨越千年，从非洲之角的野生灌木，经由阿拉伯半岛的苏菲修道院传播至奥斯曼帝国的咖啡屋。
+    </div>
+    <div class="type-body">用于正文、导航、按钮、标签。几何无衬线，Weight 300-600。在小字号下保持清晰可读。</div>
+  </div>
+</section>
+
+<!-- ═══ TYPE SCALE ═══ -->
+<section class="section">
+  <h2 class="section-title">字号标尺 Type Scale</h2>
+  <p class="section-sub">5 级递进，从标签到引导段落。标题使用 clamp() 流体字号。</p>
+
+  <table class="scale-table">
+    <thead>
+      <tr><th>Token</th><th>值 / 用途</th><th>示例</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>--label-size</td>
+        <td>0.75rem (12px)<br>标签、元数据键</td>
+        <td style="font-size:var(--label-size);letter-spacing:0.15em;text-transform:uppercase;color:var(--terracotta)">全球产地</td>
+      </tr>
+      <tr>
+        <td>--text-ui</td>
+        <td>0.8rem (12.8px)<br>导航、CTA、按钮</td>
+        <td style="font-size:var(--text-ui);letter-spacing:0.1em;text-transform:uppercase">开始探索</td>
+      </tr>
+      <tr>
+        <td>--text-sm</td>
+        <td>0.9rem (14.4px)<br>卡片描述文本</td>
+        <td style="font-size:var(--text-sm);color:var(--text-muted)">咖啡的诞生地。耶加雪菲与西达摩产区以明亮的花香果酸著称。</td>
+      </tr>
+      <tr>
+        <td>--text-base</td>
+        <td>0.95rem (15.2px)<br>正文、数据值</td>
+        <td style="font-size:var(--text-base)">90-96°C &nbsp; 中细研磨 &nbsp; 2.5-4 分钟</td>
+      </tr>
+      <tr>
+        <td>--text-lg</td>
+        <td>1.05rem (16.8px)<br>引导段落、前言</td>
+        <td style="font-size:var(--text-lg);color:var(--text-muted);line-height:1.8">从埃塞俄比亚高原上被偶然发现的红色浆果，到如今每天被消费超过二十亿杯的全球饮品。</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ═══ SPACING ═══ -->
+<section class="section">
+  <h2 class="section-title">间距 Spacing</h2>
+  <p class="section-sub">两个流体 token 管控全局节奏。使用 clamp() 在移动端和桌面端之间平滑过渡。</p>
+
+  <div class="spacing-demo">
+    <div class="spacing-item">
+      <div class="spacing-bar" style="height:32px"></div>
+      <div class="spacing-value">2rem</div>
+      <div class="spacing-label">gutter min</div>
+    </div>
+    <div class="spacing-item">
+      <div class="spacing-bar" style="height:64px"></div>
+      <div class="spacing-value">6vw</div>
+      <div class="spacing-label">gutter preferred</div>
+    </div>
+    <div class="spacing-item">
+      <div class="spacing-bar" style="height:96px"></div>
+      <div class="spacing-value">6rem</div>
+      <div class="spacing-label">gutter max</div>
+    </div>
+    <div class="spacing-item" style="margin-left:3rem">
+      <div class="spacing-bar" style="height:64px"></div>
+      <div class="spacing-value">4rem</div>
+      <div class="spacing-label">section min</div>
+    </div>
+    <div class="spacing-item">
+      <div class="spacing-bar" style="height:128px"></div>
+      <div class="spacing-value">10vw</div>
+      <div class="spacing-label">section preferred</div>
+    </div>
+    <div class="spacing-item">
+      <div class="spacing-bar" style="height:160px"></div>
+      <div class="spacing-value">10rem</div>
+      <div class="spacing-label">section max</div>
+    </div>
+  </div>
+
+  <div class="usage-grid">
+    <div class="usage-card">
+      <h4>--page-gutter</h4>
+      <p><code>clamp(2rem, 6vw, 6rem)</code><br>页面左右内边距。所有内容区块使用此值对齐。</p>
+    </div>
+    <div class="usage-card">
+      <h4>--section-pad</h4>
+      <p><code>clamp(4rem, 10vw, 10rem)</code><br>区块间垂直间距。控制章节之间的呼吸感。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ MOTION ═══ -->
+<section class="section">
+  <h2 class="section-title">动效 Motion</h2>
+  <p class="section-sub">统一缓动曲线和时长。所有过渡使用 ease-out-expo，无 bounce/elastic。Hover 试试看。</p>
+
+  <div class="motion-grid">
+    <div class="motion-card">
+      <div class="motion-label">--ease-out</div>
+      <div class="motion-preview"><div class="motion-dot ease-out"></div></div>
+      <div class="motion-value">cubic-bezier(0.16, 1, 0.3, 1)<br>用于入场动画、滚动渐现</div>
+    </div>
+    <div class="motion-card">
+      <div class="motion-label">--duration-fast</div>
+      <div class="motion-preview"><div class="motion-dot fast"></div></div>
+      <div class="motion-value">0.3s<br>hover、active、小型状态变化</div>
+    </div>
+    <div class="motion-card">
+      <div class="motion-label">--duration-normal</div>
+      <div class="motion-preview"><div class="motion-dot normal"></div></div>
+      <div class="motion-value">0.4s<br>卡片过渡、背景色变化</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ USAGE GUIDE ═══ -->
+<section class="section">
+  <h2 class="section-title">使用指南 Usage</h2>
+  <p class="section-sub">在其他项目中复用此 token 系统的方法和注意事项。</p>
+
+  <div class="usage-grid">
+    <div class="usage-card">
+      <h4>快速接入</h4>
+      <p>复制页面底部的 <code>:root { }</code> 代码块到项目 CSS 文件开头。引入 Google Fonts 链接。所有 token 即可通过 <code>var(--token-name)</code> 使用。</p>
+    </div>
+    <div class="usage-card">
+      <h4>Alpha 合成</h4>
+      <p>深色背景上使用 <code>rgba(var(--cream-rgb), 0.65)</code>。不要硬编码 rgba 值——始终使用 RGB 通道 token 确保调色板变更自动生效。</p>
+    </div>
+    <div class="usage-card">
+      <h4>Featured 元素</h4>
+      <p>需要突出的区块使用 <code>--espresso</code> 背景 + <code>--cream-light</code> 文字。这是 KAFÉA 的"重点标记"视觉语言——深色反转 = "这很重要"。</p>
+    </div>
+    <div class="usage-card">
+      <h4>Reduced Motion</h4>
+      <p>所有动画必须在 <code>prefers-reduced-motion: reduce</code> 下禁用。使用 <code>animation-duration: 0.01ms !important</code> 全局覆盖。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CODE BLOCK ═══ -->
+<section class="section">
+  <h2 class="section-title">复制代码 Copy & Paste</h2>
+  <p class="section-sub">以下为完整的 token 定义，可直接复制到任意项目中使用。</p>
+
+  <div class="code-block"><span class="code-comment">/* ═══════════════════════════════════════
+   KAFÉA Design Tokens v1.0
+   https://kafea.design
+   ═══════════════════════════════════════ */</span>
+
+<span class="code-comment">/* Google Fonts */</span>
+<span class="code-comment">/* &lt;link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"&gt; */</span>
+
+<span class="code-prop">:root</span> {
+  <span class="code-comment">/* Palette */</span>
+  <span class="code-prop">--cream</span>: <span class="code-val">#F5F0E8</span>;
+  <span class="code-prop">--cream-light</span>: <span class="code-val">#FAF7F2</span>;
+  <span class="code-prop">--espresso</span>: <span class="code-val">#1A0F0A</span>;
+  <span class="code-prop">--espresso-mid</span>: <span class="code-val">#3D2B22</span>;
+  <span class="code-prop">--terracotta</span>: <span class="code-val">#C45D3E</span>;
+  <span class="code-prop">--terracotta-light</span>: <span class="code-val">#D4785E</span>;
+  <span class="code-prop">--amber</span>: <span class="code-val">#D4A574</span>;
+  <span class="code-prop">--amber-light</span>: <span class="code-val">#E8C9A0</span>;
+  <span class="code-prop">--sage-dark</span>: <span class="code-val">#5C6B45</span>;
+
+  <span class="code-comment">/* Semantic */</span>
+  <span class="code-prop">--text-body</span>: <span class="code-val">#3A2A20</span>;
+  <span class="code-prop">--text-muted</span>: <span class="code-val">#7A6A5A</span>;
+  <span class="code-prop">--border</span>: <span class="code-val">#DDD5C8</span>;
+
+  <span class="code-comment">/* RGB channels for alpha compositing */</span>
+  <span class="code-prop">--cream-rgb</span>: <span class="code-val">245, 240, 232</span>;
+  <span class="code-prop">--amber-rgb</span>: <span class="code-val">212, 165, 116</span>;
+  <span class="code-prop">--terracotta-rgb</span>: <span class="code-val">196, 93, 62</span>;
+
+  <span class="code-comment">/* Typography */</span>
+  <span class="code-prop">--serif</span>: <span class="code-val">'Cormorant Garamond', Georgia, serif</span>;
+  <span class="code-prop">--sans</span>: <span class="code-val">'Outfit', system-ui, sans-serif</span>;
+  <span class="code-prop">--label-size</span>: <span class="code-val">0.75rem</span>;
+  <span class="code-prop">--text-ui</span>: <span class="code-val">0.8rem</span>;
+  <span class="code-prop">--text-sm</span>: <span class="code-val">0.9rem</span>;
+  <span class="code-prop">--text-base</span>: <span class="code-val">0.95rem</span>;
+  <span class="code-prop">--text-lg</span>: <span class="code-val">1.05rem</span>;
+
+  <span class="code-comment">/* Spacing */</span>
+  <span class="code-prop">--page-gutter</span>: <span class="code-val">clamp(2rem, 6vw, 6rem)</span>;
+  <span class="code-prop">--section-pad</span>: <span class="code-val">clamp(4rem, 10vw, 10rem)</span>;
+
+  <span class="code-comment">/* Motion */</span>
+  <span class="code-prop">--ease-out</span>: <span class="code-val">cubic-bezier(0.16, 1, 0.3, 1)</span>;
+  <span class="code-prop">--duration-fast</span>: <span class="code-val">0.3s</span>;
+  <span class="code-prop">--duration-normal</span>: <span class="code-val">0.4s</span>;
+}</div>
+</section>
+
+</body>
+</html>
